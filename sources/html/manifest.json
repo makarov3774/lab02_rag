@@ -1,0 +1,80 @@
+{
+  "indexes-intro.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+    "downloaded_at": "2026-12-05T19:49:57+00:00",
+    "sha256": "4b9ed7e5406a7575dad888b3fa742373899c713f8607b927b6aa7ef385511502",
+    "bytes": 18569
+  },
+  "indexes-types.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+    "downloaded_at": "2026-12-05T19:49:57+00:00",
+    "sha256": "90b523c627c2f2b3010025515c25659c9dbd86a28e7f445c3be6794f4682fbf9",
+    "bytes": 26164
+  },
+  "indexes-multicolumn.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
+    "downloaded_at": "2026-12-05T19:49:57+00:00",
+    "sha256": "7c014a3cdacdcafd818f1974f969061057aef84f339450cf36d3ba15e0917b7d",
+    "bytes": 18968
+  },
+  "indexes-ordering.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
+    "downloaded_at": "2026-12-05T19:49:57+00:00",
+    "sha256": "2af03cb996c85825536ed3dffd87dd5c9cefbda8f26719cdae8d244eca21215c",
+    "bytes": 17219
+  },
+  "indexes-bitmap-scans.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
+    "downloaded_at": "2026-12-05T19:49:58+00:00",
+    "sha256": "128517a3023e9c9828d0e0ef71964fb00722eb4204c6b54b6d3b941eb2f39e58",
+    "bytes": 17977
+  },
+  "indexes-unique.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-unique.html",
+    "downloaded_at": "2026-12-05T19:49:58+00:00",
+    "sha256": "264fca2a3b9460e68f034d229b70464be5dbf83cef4d0da1b62d27a2e1b632e4",
+    "bytes": 15567
+  },
+  "indexes-expressional.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-expressional.html",
+    "downloaded_at": "2026-12-05T19:49:58+00:00",
+    "sha256": "5da06d89dfc83d2db6dab85f83e89670c11f308424324b0aaae1f9b8e3bf7e80",
+    "bytes": 16463
+  },
+  "indexes-partial.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-partial.html",
+    "downloaded_at": "2026-12-05T19:49:58+00:00",
+    "sha256": "30189756f4a26a78fc0271395a4238fa6c60547ab90ab01ef4cdb9c4758ec57c",
+    "bytes": 26427
+  },
+  "indexes-index-only-scans.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
+    "downloaded_at": "2026-12-05T19:49:59+00:00",
+    "sha256": "d3be3db329dfad6daedbb847867a0caa2f34a44a0e2b61f14ec2ef16e64380ca",
+    "bytes": 24550
+  },
+  "indexes-opclass.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-opclass.html",
+    "downloaded_at": "2026-12-05T19:49:59+00:00",
+    "sha256": "ff6acec5ab5292c581d102ccefa10acb383c9f668f359fbe5b78d47665e4744c",
+    "bytes": 20903
+  },
+  "indexes-collations.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-collations.html",
+    "downloaded_at": "2026-12-05T19:49:59+00:00",
+    "sha256": "c4382fb31190f9e3125c2a4135589d2427a3e309ea3d641818d19df7dfb93ad8",
+    "bytes": 13886
+  },
+  "indexes-examine.html": {
+    "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
+    "downloaded_at": "2026-12-05T19:49:59+00:00",
+    "sha256": "8673be59b4362830686c89dea75d4bdb471ba8f1d99c823aedadfc2e0e123636",
+    "bytes": 19614
+  },
+  "using-explain.html": {
+    "url": "https://www.postgresql.org/docs/17/using-explain.html",
+    "downloaded_at": "2026-12-05T19:50:00+00:00",
+    "sha256": "36c905374fbbfd69a5da0808f9925c4a9f773d19df774dd3dc306ceca05256bc",
+    "bytes": 63255
+  }
+}

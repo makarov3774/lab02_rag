@@ -1,0 +1,11 @@
+{
+  "variant": "structural",
+  "model": "BAAI/bge-m3",
+  "dim": 1024,
+  "n_chunks": 77,
+  "chars_min": 308,
+  "chars_avg": 1195,
+  "chars_max": 3252,
+  "built_at": "2026-12-05T21:25:26+00:00",
+  "embed_seconds": 8.9
+}

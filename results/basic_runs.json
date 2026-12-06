@@ -1,0 +1,1123 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "mode": "basic",
+    "question": "Какие условия сравнения умеет обрабатывать hash-индекс?",
+    "retrieved": [
+      {
+        "id": "pg-11.2-03",
+        "score": 0.6472
+      },
+      {
+        "id": "pg-11.5-01",
+        "score": 0.5712
+      },
+      {
+        "id": "pg-11.2-02",
+        "score": 0.5572
+      },
+      {
+        "id": "pg-11.8-04",
+        "score": 0.5473
+      },
+      {
+        "id": "pg-14.1-26",
+        "score": 0.5362
+      },
+      {
+        "id": "pg-11.9-02",
+        "score": 0.535
+      }
+    ],
+    "context_ids": [
+      "pg-11.2-03",
+      "pg-11.5-01",
+      "pg-11.2-02",
+      "pg-11.8-04",
+      "pg-14.1-26",
+      "pg-11.9-02"
+    ],
+    "context_dropped": [],
+    "context_chars": 7615,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Hash-индексы могут обрабатывать только простые сравнения на равенство. Планировщик запросов рассматривает использование hash-индекса, когда индексированный столбец участвует в сравнении с использованием оператора равенства (=).",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.2-03"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.2-03",
+        "section": "11.2.2. Hash",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-HASH",
+        "file": "docs/indexes/index-types.md",
+        "lines": "28-34"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 1.22,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Какие условия сравнения умеет обрабатывать hash-индекс?"
+      },
+      {
+        "t": 1.221,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.2-03"
+        ]
+      },
+      {
+        "t": 1.222,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "mode": "basic",
+    "question": "Сколько столбцов максимум может быть в индексе и какие типы индексов допускают несколько ключевых столбцов?",
+    "retrieved": [
+      {
+        "id": "pg-11.3-01",
+        "score": 0.6858
+      },
+      {
+        "id": "pg-11.2-01",
+        "score": 0.589
+      },
+      {
+        "id": "pg-11.9-05",
+        "score": 0.5873
+      },
+      {
+        "id": "pg-11.3-04",
+        "score": 0.5781
+      },
+      {
+        "id": "pg-11.3-02",
+        "score": 0.5761
+      },
+      {
+        "id": "pg-11.6-01",
+        "score": 0.5701
+      }
+    ],
+    "context_ids": [
+      "pg-11.3-01",
+      "pg-11.2-01",
+      "pg-11.9-05",
+      "pg-11.3-04",
+      "pg-11.3-02",
+      "pg-11.6-01"
+    ],
+    "context_dropped": [],
+    "context_chars": 6270,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Максимальное количество столбцов в индексе составляет 32, включая столбцы, добавленные с помощью INCLUDE. Несколько ключевых столбцов поддерживаются только типами индексов B-tree, GiST, GIN и BRIN.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.3-01"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.3-01",
+        "section": "11.3. Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+        "file": "docs/indexes/multicolumn-indexes.md",
+        "lines": "6-30"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 1.19,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько столбцов максимум может быть в индексе и какие типы индексов допускают несколько ключевых столбцов?"
+      },
+      {
+        "t": 1.185,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.3-01"
+        ]
+      },
+      {
+        "t": 1.185,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "mode": "basic",
+    "question": "Что меняется, если выполнить EXPLAIN с опцией ANALYZE?",
+    "retrieved": [
+      {
+        "id": "pg-14.1-30",
+        "score": 0.658
+      },
+      {
+        "id": "pg-14.1-31",
+        "score": 0.6468
+      },
+      {
+        "id": "pg-14.1-27",
+        "score": 0.6459
+      },
+      {
+        "id": "pg-14.1-23",
+        "score": 0.6288
+      },
+      {
+        "id": "pg-14.1-21",
+        "score": 0.6283
+      },
+      {
+        "id": "pg-14.1-29",
+        "score": 0.6177
+      }
+    ],
+    "context_ids": [
+      "pg-14.1-30",
+      "pg-14.1-31",
+      "pg-14.1-27",
+      "pg-14.1-23",
+      "pg-14.1-21"
+    ],
+    "context_dropped": [
+      "pg-14.1-29"
+    ],
+    "context_chars": 7359,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "При использовании опции ANALYZE команда EXPLAIN фактически выполняет запрос, а затем отображает фактическое количество строк и фактическое время выполнения, накопленное в каждом узле плана, наряду с теми же оценками, которые показывает обычный EXPLAIN. Время выполнения (Execution time) включает время запуска и завершения исполнителя, а также время выполнения срабатывающих триггеров, но не включает время разбора, переписывания или планирования запроса. Кроме того, EXPLAIN ANALYZE может показывать дополнительные статистические данные выполнения, например, для узлов Sort и Hash.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-14.1-21",
+      "pg-14.1-30",
+      "pg-14.1-23"
+    ],
+    "sources": [
+      {
+        "id": "pg-14.1-21",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "343-364"
+      },
+      {
+        "id": "pg-14.1-30",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "520-522"
+      },
+      {
+        "id": "pg-14.1-23",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "370-394"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 1.98,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Что меняется, если выполнить EXPLAIN с опцией ANALYZE?"
+      },
+      {
+        "t": 1.98,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-14.1-21",
+          "pg-14.1-30",
+          "pg-14.1-23"
+        ]
+      },
+      {
+        "t": 1.98,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "paraphrased",
+    "mode": "basic",
+    "question": "Как СУБД выполняет условие с OR по двум разным столбцам, если у каждого столбца есть свой отдельный индекс?",
+    "retrieved": [
+      {
+        "id": "pg-11.5-01",
+        "score": 0.629
+      },
+      {
+        "id": "pg-14.1-10",
+        "score": 0.6065
+      },
+      {
+        "id": "pg-11.4-02",
+        "score": 0.592
+      },
+      {
+        "id": "pg-11.5-02",
+        "score": 0.5845
+      },
+      {
+        "id": "pg-11.4-01",
+        "score": 0.573
+      },
+      {
+        "id": "pg-11.4-03",
+        "score": 0.5691
+      }
+    ],
+    "context_ids": [
+      "pg-11.5-01",
+      "pg-14.1-10",
+      "pg-11.4-02",
+      "pg-11.5-02",
+      "pg-11.4-01",
+      "pg-11.4-03"
+    ],
+    "context_dropped": [],
+    "context_chars": 7062,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "PostgreSQL может объединять несколько индексов для обработки условий, которые нельзя реализовать с помощью одного сканирования индекса. В случае условия с OR по двум разным столбцам, система выполняет сканирование каждого необходимого индекса и формирует в памяти битовые карты (bitmap), указывающие на расположение строк таблицы, соответствующих условиям каждого индекса. Затем эти битовые карты объединяются с помощью операции OR. После этого фактические строки таблицы посещаются и возвращаются в физическом порядке. Поскольку порядок строк в таблице физический, любой порядок, который могли бы обеспечить индексы, теряется, и если в запросе есть ORDER BY, потребуется отдельный шаг сортировки.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.5-01",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "6-10"
+      },
+      {
+        "id": "pg-11.5-02",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "12-12"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 2.19,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как СУБД выполняет условие с OR по двум разным столбцам, если у каждого столбца есть свой отдельный индекс?"
+      },
+      {
+        "t": 2.188,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.5-01",
+          "pg-11.5-02"
+        ]
+      },
+      {
+        "t": 2.188,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "paraphrased",
+    "mode": "basic",
+    "question": "Можно ли проиндексировать не всю таблицу, а только часто запрашиваемые строки, например неоплаченные заказы?",
+    "retrieved": [
+      {
+        "id": "pg-11.8-03",
+        "score": 0.6432
+      },
+      {
+        "id": "pg-11.9-04",
+        "score": 0.6116
+      },
+      {
+        "id": "pg-11.9-05",
+        "score": 0.5858
+      },
+      {
+        "id": "pg-11.7-01",
+        "score": 0.5829
+      },
+      {
+        "id": "pg-11.9-06",
+        "score": 0.5819
+      },
+      {
+        "id": "pg-11.9-07",
+        "score": 0.5808
+      }
+    ],
+    "context_ids": [
+      "pg-11.8-03",
+      "pg-11.9-04",
+      "pg-11.9-05",
+      "pg-11.7-01",
+      "pg-11.9-06"
+    ],
+    "context_dropped": [
+      "pg-11.9-07"
+    ],
+    "context_chars": 7681,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Да, это можно сделать с помощью частичных индексов (Partial Indexes). Если в таблице содержатся как оплаченные, так и неоплаченные заказы, а неоплаченные составляют небольшую долю, но являются наиболее часто запрашиваемыми, можно создать индекс только на этих строках. Для этого в команде CREATE INDEX используется условие WHERE, например: CREATE INDEX orders_unbilled_index ON orders (order_nr) WHERE billed is not true;. Такой индекс будет использоваться запросами, которые соответствуют этому условию, например SELECT * FROM orders WHERE billed is not true AND order_nr < 10000;.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.8-03"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.8-03",
+        "section": "11.8. Partial Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+        "file": "docs/indexes/partial-indexes.md",
+        "lines": "56-83"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 2.22,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Можно ли проиндексировать не всю таблицу, а только часто запрашиваемые строки, например неоплаченные заказы?"
+      },
+      {
+        "t": 2.223,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.8-03"
+        ]
+      },
+      {
+        "t": 2.223,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "paraphrased",
+    "mode": "basic",
+    "question": "Можно ли ускорить поиск без учета регистра букв, если в условии запроса к столбцу применяется функция?",
+    "retrieved": [
+      {
+        "id": "pg-11.2-02",
+        "score": 0.5382
+      },
+      {
+        "id": "pg-11.4-01",
+        "score": 0.5374
+      },
+      {
+        "id": "pg-11.7-01",
+        "score": 0.5361
+      },
+      {
+        "id": "pg-11.9-02",
+        "score": 0.5331
+      },
+      {
+        "id": "pg-14.1-07",
+        "score": 0.5316
+      },
+      {
+        "id": "pg-11.9-04",
+        "score": 0.5261
+      }
+    ],
+    "context_ids": [
+      "pg-11.2-02",
+      "pg-11.4-01",
+      "pg-11.7-01",
+      "pg-11.9-02",
+      "pg-14.1-07"
+    ],
+    "context_dropped": [
+      "pg-11.9-04"
+    ],
+    "context_chars": 7089,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Да, поиск без учета регистра можно ускорить, создав индекс на выражение, которое включает функцию, например `lower`. В документации приводится пример создания индекса `CREATE INDEX test1_lower_col1_idx ON test1 (lower(col1));`, который позволяет использовать индекс для запроса `SELECT * FROM test1 WHERE lower(col1) = 'value';`. Также упоминается, что B-tree индексы могут использоваться для операторов `ILIKE` и `~*`, но только если шаблон начинается с неалфавитных символов.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.7-01",
+      "pg-11.2-02"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.7-01",
+        "section": "11.7. Indexes on Expressions",
+        "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+        "file": "docs/indexes/indexes-on-expressions.md",
+        "lines": "6-36"
+      },
+      {
+        "id": "pg-11.2-02",
+        "section": "11.2.1. B-Tree",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+        "file": "docs/indexes/index-types.md",
+        "lines": "14-26"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 1.85,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Можно ли ускорить поиск без учета регистра букв, если в условии запроса к столбцу применяется функция?"
+      },
+      {
+        "t": 1.845,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.7-01",
+          "pg-11.2-02"
+        ]
+      },
+      {
+        "t": 1.845,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "multi_source",
+    "mode": "basic",
+    "question": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?",
+    "retrieved": [
+      {
+        "id": "pg-11.9-06",
+        "score": 0.6069
+      },
+      {
+        "id": "pg-11.9-04",
+        "score": 0.5943
+      },
+      {
+        "id": "pg-14.1-01",
+        "score": 0.591
+      },
+      {
+        "id": "pg-14.1-19",
+        "score": 0.5897
+      },
+      {
+        "id": "pg-14.1-02",
+        "score": 0.5886
+      },
+      {
+        "id": "pg-11.12-01",
+        "score": 0.5877
+      }
+    ],
+    "context_ids": [
+      "pg-11.9-06",
+      "pg-11.9-04",
+      "pg-14.1-01",
+      "pg-14.1-19",
+      "pg-14.1-02",
+      "pg-11.12-01"
+    ],
+    "context_dropped": [],
+    "context_chars": 7648,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Чтобы запрос обходился без чтения таблицы (heap), необходимо создать покрывающий индекс, который включает все столбцы, необходимые для запроса. Это делается с помощью использования ключевых слов `INCLUDE` в определении индекса, чтобы добавить дополнительные столбцы как «payload» (нагрузку), которые не являются частью поискового ключа. Например, для запроса `SELECT y FROM tab WHERE x = 'key';` создается индекс `CREATE INDEX tab_x_y ON tab(x) INCLUDE (y);`. В таком случае столбец `y` извлекается непосредственно из индекса. В выводе команды `EXPLAIN` такой способ доступа отображается узлом плана `Index Only Scan`.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.9-04",
+      "pg-14.1-19"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.9-04",
+        "section": "11.9. Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "lines": "27-47"
+      },
+      {
+        "id": "pg-14.1-19",
+        "section": "14.1.1. EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "307-323"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 2.2,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?"
+      },
+      {
+        "t": 2.2,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.9-04",
+          "pg-14.1-19"
+        ]
+      },
+      {
+        "t": 2.2,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "multi_source",
+    "mode": "basic",
+    "question": "Как PostgreSQL объединяет несколько индексов в одном запросе и как это выглядит в плане EXPLAIN?",
+    "retrieved": [
+      {
+        "id": "pg-11.5-01",
+        "score": 0.7108
+      },
+      {
+        "id": "pg-11.5-02",
+        "score": 0.6387
+      },
+      {
+        "id": "pg-14.1-01",
+        "score": 0.6377
+      },
+      {
+        "id": "pg-11.9-01",
+        "score": 0.6271
+      },
+      {
+        "id": "pg-11.2-01",
+        "score": 0.6217
+      },
+      {
+        "id": "pg-11.12-01",
+        "score": 0.6194
+      }
+    ],
+    "context_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-01",
+      "pg-11.9-01",
+      "pg-11.2-01",
+      "pg-11.12-01"
+    ],
+    "context_dropped": [],
+    "context_chars": 5461,
+    "status": "partial",
+    "outcome": "ok",
+    "answer": "PostgreSQL объединяет несколько индексов, сканируя каждый необходимый индекс и создавая в памяти битовые карты (bitmap), которые указывают на расположение строк таблицы, соответствующих условиям индекса. Затем эти битовые карты объединяются с помощью операций AND и OR в соответствии с запросом. После этого фактические строки таблицы посещаются и возвращаются в физическом порядке, что приводит к потере порядка сортировки исходных индексов (при наличии ORDER BY потребуется отдельная сортировка). В плане EXPLAIN это выглядит как использование нескольких сканирований индексов, результаты которых затем объединяются (например, через Bitmap Heap Scan или аналогичные узлы, хотя конкретные названия узлов плана в предоставленных фрагментах не приведены).",
+    "not_covered": "Конкретный вид плана EXPLAIN (названия узлов, такие как Bitmap Index Scan, Bitmap Heap Scan, Recheck и т.д.) не описан в предоставленных фрагментах. Фрагменты описывают механизм работы (bitmap), но не показывают пример вывода EXPLAIN для такого случая.",
+    "source_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-11.9-01"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.5-01",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "6-10"
+      },
+      {
+        "id": "pg-11.5-02",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "12-12"
+      },
+      {
+        "id": "pg-11.9-01",
+        "section": "11.9. Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "lines": "6-8"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 3.26,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как PostgreSQL объединяет несколько индексов в одном запросе и как это выглядит в плане EXPLAIN?"
+      },
+      {
+        "t": 3.262,
+        "step": "answer",
+        "attempt": 1,
+        "status": "partial",
+        "ids": [
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-11.9-01"
+        ]
+      },
+      {
+        "t": 3.262,
+        "step": "done",
+        "status": "partial",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "multi_source",
+    "mode": "basic",
+    "question": "Зачем перед анализом использования индексов выполнять ANALYZE и как по EXPLAIN ANALYZE сравнить оценки планировщика с фактическими значениями?",
+    "retrieved": [
+      {
+        "id": "pg-14.1-21",
+        "score": 0.6807
+      },
+      {
+        "id": "pg-11.12-01",
+        "score": 0.6578
+      },
+      {
+        "id": "pg-11.12-02",
+        "score": 0.651
+      },
+      {
+        "id": "pg-14.1-31",
+        "score": 0.6506
+      },
+      {
+        "id": "pg-14.1-27",
+        "score": 0.6403
+      },
+      {
+        "id": "pg-14.1-10",
+        "score": 0.6369
+      }
+    ],
+    "context_ids": [
+      "pg-14.1-21",
+      "pg-11.12-01",
+      "pg-11.12-02",
+      "pg-14.1-31"
+    ],
+    "context_dropped": [
+      "pg-14.1-27",
+      "pg-14.1-10"
+    ],
+    "context_chars": 6977,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Перед анализом использования индексов необходимо выполнить команду ANALYZE, так как она собирает статистику о распределении значений в таблице. Эта информация требуется планировщику для оценки количества строк, возвращаемых запросом, что необходимо для назначения реалистичных затрат на каждый возможный план запроса. Без реальной статистики используются значения по умолчанию, которые почти наверняка будут неточными, что делает анализ использования индексов бессмысленным.\n\nДля сравнения оценок планировщика с фактическими значениями используется опция ANALYZE в команде EXPLAIN (EXPLAIN ANALYZE). Эта опция фактически выполняет запрос и отображает фактическое количество строк (actual rows) и фактическое время выполнения (actual time), накопленное в каждом узле плана, наряду с теми же оценками (cost, rows), которые показывает обычный EXPLAIN. Это позволяет проверить точность оценок планировщика.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.12-02",
+      "pg-14.1-21"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.12-02",
+        "section": "11.12. Examining Index Usage",
+        "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE",
+        "file": "docs/indexes/examining-index-usage.md",
+        "lines": "10-19"
+      },
+      {
+        "id": "pg-14.1-21",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "343-364"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 2.52,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Зачем перед анализом использования индексов выполнять ANALYZE и как по EXPLAIN ANALYZE сравнить оценки планировщика с фактическими значениями?"
+      },
+      {
+        "t": 2.522,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.12-02",
+          "pg-14.1-21"
+        ]
+      },
+      {
+        "t": 2.522,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "no_answer",
+    "mode": "basic",
+    "question": "Сколько оперативной памяти нужно серверу, чтобы все индексы моей базы помещались в кэш?",
+    "retrieved": [
+      {
+        "id": "pg-14.1-05",
+        "score": 0.531
+      },
+      {
+        "id": "pg-11.2-03",
+        "score": 0.5245
+      },
+      {
+        "id": "pg-11.9-01",
+        "score": 0.5208
+      },
+      {
+        "id": "pg-14.1-19",
+        "score": 0.512
+      },
+      {
+        "id": "pg-11.12-02",
+        "score": 0.5111
+      },
+      {
+        "id": "pg-14.1-27",
+        "score": 0.509
+      }
+    ],
+    "context_ids": [
+      "pg-14.1-05",
+      "pg-11.2-03",
+      "pg-11.9-01",
+      "pg-14.1-19",
+      "pg-11.12-02"
+    ],
+    "context_dropped": [
+      "pg-14.1-27"
+    ],
+    "context_chars": 7335,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации нет информации о том, как рассчитать необходимый объём оперативной памяти для размещения всех индексов в кэше.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 0.92,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько оперативной памяти нужно серверу, чтобы все индексы моей базы помещались в кэш?"
+      },
+      {
+        "t": 0.924,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 0.924,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "no_answer",
+    "mode": "basic",
+    "question": "Сколько места на диске займет B-tree индекс на таблице из 50 миллионов строк?",
+    "retrieved": [
+      {
+        "id": "pg-11.2-02",
+        "score": 0.5617
+      },
+      {
+        "id": "pg-11.3-02",
+        "score": 0.5385
+      },
+      {
+        "id": "pg-11.4-02",
+        "score": 0.5093
+      },
+      {
+        "id": "pg-11.2-01",
+        "score": 0.4922
+      },
+      {
+        "id": "pg-11.9-06",
+        "score": 0.4846
+      },
+      {
+        "id": "pg-11.9-02",
+        "score": 0.4751
+      }
+    ],
+    "context_ids": [
+      "pg-11.2-02",
+      "pg-11.3-02",
+      "pg-11.4-02",
+      "pg-11.2-01",
+      "pg-11.9-06",
+      "pg-11.9-02"
+    ],
+    "context_dropped": [],
+    "context_chars": 7426,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации нет информации о том, как рассчитать размер B-tree индекса на диске или какие факторы (размер строк, количество колонок, сжатие и т.д.) влияют на этот размер.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 1.13,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько места на диске займет B-tree индекс на таблице из 50 миллионов строк?"
+      },
+      {
+        "t": 1.133,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 1.133,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok"
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "no_answer",
+    "mode": "basic",
+    "question": "Какое значение fillfactor по умолчанию у B-tree индекса и как его изменить?",
+    "retrieved": [
+      {
+        "id": "pg-11.2-02",
+        "score": 0.5275
+      },
+      {
+        "id": "pg-11.4-02",
+        "score": 0.5215
+      },
+      {
+        "id": "pg-11.3-02",
+        "score": 0.4652
+      },
+      {
+        "id": "pg-11.2-01",
+        "score": 0.4647
+      },
+      {
+        "id": "pg-11.9-06",
+        "score": 0.4634
+      },
+      {
+        "id": "pg-11.10-02",
+        "score": 0.4486
+      }
+    ],
+    "context_ids": [
+      "pg-11.2-02",
+      "pg-11.4-02",
+      "pg-11.3-02",
+      "pg-11.2-01",
+      "pg-11.9-06",
+      "pg-11.10-02"
+    ],
+    "context_dropped": [],
+    "context_chars": 7419,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации отсутствует информация о значении fillfactor по умолчанию для B-tree индексов и способах его изменения.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 1,
+    "tool_calls": {
+      "search_docs": 1
+    },
+    "seconds": 0.95,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Какое значение fillfactor по умолчанию у B-tree индекса и как его изменить?"
+      },
+      {
+        "t": 0.952,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 0.952,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok"
+      }
+    ]
+  }
+]

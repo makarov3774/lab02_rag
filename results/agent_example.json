@@ -1,0 +1,321 @@
+{
+  "mode": "agent",
+  "question": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?",
+  "found_ids": [
+    "pg-11.9-04",
+    "pg-11.9-06",
+    "pg-11.9-05",
+    "pg-11.9-02",
+    "pg-11.9-07",
+    "pg-11.9-03",
+    "pg-11.9-01",
+    "pg-11.4-03",
+    "pg-14.1-19",
+    "pg-14.1-20"
+  ],
+  "found_via": {
+    "pg-11.9-04": [
+      "search_docs",
+      "search_fulltext",
+      "read_file"
+    ],
+    "pg-11.9-06": [
+      "search_docs",
+      "search_fulltext",
+      "read_file"
+    ],
+    "pg-11.9-05": [
+      "search_docs",
+      "search_fulltext",
+      "read_file"
+    ],
+    "pg-11.9-02": [
+      "search_docs",
+      "read_file"
+    ],
+    "pg-11.9-07": [
+      "search_docs",
+      "search_fulltext",
+      "read_file"
+    ],
+    "pg-11.9-03": [
+      "search_docs",
+      "read_file"
+    ],
+    "pg-11.9-01": [
+      "search_fulltext",
+      "read_file"
+    ],
+    "pg-11.4-03": [
+      "search_fulltext"
+    ],
+    "pg-14.1-19": [
+      "grep_corpus",
+      "read_file"
+    ],
+    "pg-14.1-20": [
+      "read_file"
+    ]
+  },
+  "selected_ids": [
+    "pg-11.9-02",
+    "pg-11.9-04",
+    "pg-11.9-05",
+    "pg-14.1-19"
+  ],
+  "context_ids": [
+    "pg-11.9-02",
+    "pg-11.9-04",
+    "pg-11.9-05",
+    "pg-14.1-19"
+  ],
+  "context_dropped": [],
+  "context_chars": 5918,
+  "status": "answered",
+  "outcome": "ok",
+  "answer": "Чтобы запрос обходился без чтения таблицы (heap), необходимо создать покрывающий индекс, который включает все столбцы, используемые в запросе. Это делается с помощью оператора `INCLUDE`, который позволяет добавить дополнительные столбцы в индекс, не являющиеся частью ключа поиска. Например, для запроса `SELECT y FROM tab WHERE x = 'key'` создается индекс: `CREATE INDEX tab_x_y ON tab(x) INCLUDE (y);`. В этом случае столбец `y` хранится в индексе, и PostgreSQL может выполнить index-only scan, не обращаясь к таблице. В плане выполнения запроса (EXPLAIN) такой тип сканирования отображается как узел `Index Only Scan`.",
+  "not_covered": null,
+  "source_ids": [
+    "pg-11.9-02",
+    "pg-11.9-04",
+    "pg-14.1-19"
+  ],
+  "sources": [
+    {
+      "id": "pg-11.9-02",
+      "section": "11.9. Index-Only Scans and Covering Indexes",
+      "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+      "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+      "lines": "10-23"
+    },
+    {
+      "id": "pg-11.9-04",
+      "section": "11.9. Index-Only Scans and Covering Indexes",
+      "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+      "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+      "lines": "27-47"
+    },
+    {
+      "id": "pg-14.1-19",
+      "section": "14.1.1. EXPLAIN Basics",
+      "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+      "file": "docs/query-plans/using-explain.md",
+      "lines": "307-323"
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "attempts": 1
+  },
+  "llm_calls": 8,
+  "tool_calls": {
+    "search_docs": 1,
+    "search_fulltext": 1,
+    "read_file": 4,
+    "grep_corpus": 1
+  },
+  "stop_reason": "tool_limit",
+  "seconds": 10.05,
+  "log": [
+    {
+      "t": 0.0,
+      "step": "request",
+      "text": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?"
+    },
+    {
+      "t": 1.037,
+      "step": "thought",
+      "turn": 1,
+      "text": "Нужно найти информацию о покрывающих индексах (covering indexes) и узле плана \"Index Only Scan\". Начну с семантического поиска."
+    },
+    {
+      "t": 1.109,
+      "step": "tool",
+      "turn": 1,
+      "call": 1,
+      "tool": "search_docs",
+      "args": {
+        "query": "covering index index only scan INCLUDE columns"
+      },
+      "new_ids": [
+        "pg-11.9-04",
+        "pg-11.9-06",
+        "pg-11.9-05",
+        "pg-11.9-02",
+        "pg-11.9-07",
+        "pg-11.9-03"
+      ],
+      "seen_ids": []
+    },
+    {
+      "t": 1.109,
+      "step": "tool",
+      "turn": 1,
+      "call": 2,
+      "tool": "search_fulltext",
+      "args": {
+        "query": "Index Only Scan covering index INCLUDE"
+      },
+      "new_ids": [
+        "pg-11.9-01",
+        "pg-11.4-03"
+      ],
+      "seen_ids": [
+        "pg-11.9-04",
+        "pg-11.9-06",
+        "pg-11.9-05",
+        "pg-11.9-07"
+      ]
+    },
+    {
+      "t": 2.33,
+      "step": "thought",
+      "turn": 2,
+      "text": "Отлично, нашёл раздел 11.9. Теперь прочитаю полный файл, чтобы получить все детали, включая примеры с INCLUDE и упоминание узла плана."
+    },
+    {
+      "t": 2.33,
+      "step": "tool",
+      "turn": 2,
+      "call": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "start_line": 1,
+        "end_line": 80
+      },
+      "new_ids": [],
+      "seen_ids": [
+        "pg-11.9-01",
+        "pg-11.9-02",
+        "pg-11.9-03",
+        "pg-11.9-04",
+        "pg-11.9-05",
+        "pg-11.9-06",
+        "pg-11.9-07"
+      ],
+      "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:1-80"
+    },
+    {
+      "t": 3.151,
+      "step": "tool",
+      "turn": 3,
+      "call": 4,
+      "tool": "read_file",
+      "args": {
+        "end_line": 160,
+        "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "start_line": 81
+      },
+      "new_ids": [],
+      "seen_ids": [
+        "pg-11.9-07"
+      ],
+      "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:81-91"
+    },
+    {
+      "t": 4.044,
+      "step": "thought",
+      "turn": 4,
+      "text": "Теперь посмотрю, есть ли в разделе 14.1 (EXPLAIN) упоминание узла \"Index Only Scan\" в планах."
+    },
+    {
+      "t": 4.047,
+      "step": "tool",
+      "turn": 4,
+      "call": 5,
+      "tool": "grep_corpus",
+      "args": {
+        "pattern": "Index Only Scan",
+        "path": "docs/query-plans"
+      },
+      "new_ids": [
+        "pg-14.1-19"
+      ],
+      "seen_ids": [],
+      "matches": [
+        "docs/query-plans/using-explain.md:319"
+      ],
+      "total": 1
+    },
+    {
+      "t": 4.734,
+      "step": "tool",
+      "turn": 5,
+      "call": 6,
+      "tool": "read_file",
+      "args": {
+        "end_line": 330,
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 310
+      },
+      "new_ids": [
+        "pg-14.1-20"
+      ],
+      "seen_ids": [
+        "pg-14.1-19"
+      ],
+      "lines": "docs/query-plans/using-explain.md:310-330"
+    },
+    {
+      "t": 5.857,
+      "step": "thought",
+      "turn": 6,
+      "text": "Теперь у меня есть все необходимые фрагменты. Давайте также посмотрим на строки 27-47 файла 11.9, где описывается создание covering index с INCLUDE."
+    },
+    {
+      "t": 5.859,
+      "step": "tool",
+      "turn": 6,
+      "call": 7,
+      "tool": "read_file",
+      "args": {
+        "end_line": 60,
+        "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "start_line": 27
+      },
+      "new_ids": [],
+      "seen_ids": [
+        "pg-11.9-04",
+        "pg-11.9-05"
+      ],
+      "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:27-60"
+    },
+    {
+      "t": 7.908,
+      "step": "finish",
+      "turn": 7,
+      "evidence_ids": [
+        "pg-11.9-02",
+        "pg-11.9-04",
+        "pg-11.9-05",
+        "pg-14.1-19"
+      ],
+      "reason": "Данных достаточно: раздел 11.9 описывает создание покрывающего индекса с INCLUDE и условия index-only scan, а раздел 14.1 показывает узел плана \"Index Only Scan\" в выводе EXPLAIN."
+    },
+    {
+      "t": 7.908,
+      "step": "stop",
+      "reason": "исчерпан лимит 7 вызовов"
+    },
+    {
+      "t": 10.06,
+      "step": "answer",
+      "attempt": 1,
+      "status": "answered",
+      "ids": [
+        "pg-11.9-02",
+        "pg-11.9-04",
+        "pg-14.1-19"
+      ]
+    },
+    {
+      "t": 10.06,
+      "step": "done",
+      "status": "answered",
+      "outcome": "ok",
+      "stop_reason": "tool_limit"
+    }
+  ]
+}

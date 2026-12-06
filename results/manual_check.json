@@ -1,0 +1,153 @@
+{
+  "criteria": {
+    "full": "есть основные ожидаемые факты (не меньше половины из questions.json, включая главный) и нет утверждений, противоречащих корпусу",
+    "partial": "подтверждена только часть ответа или система сама вернула partial",
+    "wrong": "ответ противоречит корпусу или не отвечает на вопрос",
+    "correct_refusal": "для вопроса без ответа: insufficient_context без выдуманных цифр",
+    "supported": "каждое утверждение ответа найдено в тексте фрагментов из source_ids"
+  },
+  "basic": {
+    "q01": {
+      "grade": "full",
+      "supported": true,
+      "facts": "1/2"
+    },
+    "q02": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/3"
+    },
+    "q03": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/4"
+    },
+    "q04": {
+      "grade": "full",
+      "supported": true,
+      "facts": "4/4"
+    },
+    "q05": {
+      "grade": "full",
+      "supported": true,
+      "facts": "3/4"
+    },
+    "q06": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/4"
+    },
+    "q07": {
+      "grade": "full",
+      "supported": true,
+      "facts": "3/4"
+    },
+    "q08": {
+      "grade": "partial",
+      "supported": false,
+      "facts": "1/3"
+    },
+    "q09": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/4"
+    },
+    "q10": {
+      "grade": "correct_refusal",
+      "supported": true
+    },
+    "q11": {
+      "grade": "correct_refusal",
+      "supported": true
+    },
+    "q12": {
+      "grade": "correct_refusal",
+      "supported": true
+    }
+  },
+  "agent": {
+    "q01": {
+      "grade": "full",
+      "supported": true,
+      "facts": "1/2"
+    },
+    "q02": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/3"
+    },
+    "q03": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/4"
+    },
+    "q04": {
+      "grade": "full",
+      "supported": true,
+      "facts": "4/4"
+    },
+    "q05": {
+      "grade": "full",
+      "supported": true,
+      "facts": "2/4"
+    },
+    "q06": {
+      "grade": "full",
+      "supported": true,
+      "facts": "3/4"
+    },
+    "q07": {
+      "grade": "full",
+      "supported": true,
+      "facts": "3/4"
+    },
+    "q08": {
+      "grade": "full",
+      "supported": false,
+      "facts": "3/3"
+    },
+    "q09": {
+      "grade": "full",
+      "supported": true,
+      "facts": "4/4"
+    },
+    "q10": {
+      "grade": "correct_refusal",
+      "supported": true
+    },
+    "q11": {
+      "grade": "correct_refusal",
+      "supported": false
+    },
+    "q12": {
+      "grade": "correct_refusal",
+      "supported": true
+    }
+  },
+  "comments": {
+    "q01": "оба: только равенство (=); про 32-битный хеш-код не сказано",
+    "q02": "оба: 32 столбца с INCLUDE, B-tree/GiST/GIN/BRIN; не упомянуто, что лимит меняется при сборке",
+    "q03": "базовый добавил Execution time и триггеры (pg-14.1-30), агент - побочные эффекты (pg-14.1-27); ms и loops ни один не назвал",
+    "q04": "оба ответа по разделу 11.5 совпадают",
+    "q05": "базовый привел пример запроса с order_nr < 10000, агент - определение предиката",
+    "q06": "агент дополнительно нашел pg-11.7-02: выражение не пересчитывается при поиске, но дорого при вставке",
+    "q07": "оба нашли INCLUDE и Index Only Scan; базовому повезло - pg-14.1-19 попал в top-6",
+    "q08": "базовый: фрагмента с планом нет в top-6, ответ partial, но в скобках назван Bitmap Heap Scan, которого нет в контексте. агент нашел план с BitmapAnd (pg-14.1-10), но добавил BitmapOr, которого нет в цитируемых фрагментах",
+    "q09": "агент нашел pg-14.1-22: ms против cost и loops - все 4 факта",
+    "q10": "оба отказались; агент 6 вызовами (в т.ч. grep shared_buffers, total=0) подтвердил отсутствие",
+    "q11": "агент в отказе упомянул, что INCLUDE-столбцы раздувают индекс (верно по pg-11.9-05), но при insufficient_context source_ids пустой - утверждение без ссылки",
+    "q12": "агент дважды проверил grep по всему корпусу (fillfactor, total=0) и остановился по лимиту 7 вызовов"
+  },
+  "demo": {
+    "navigation": {
+      "grade": "partial",
+      "supported": true,
+      "comment": "list_dir -> read_file x3, раздел прочитан целиком, агент выбрал 6 фрагментов, но pg-11.8-06 с Example 11.4 не поместился в бюджет 8000 символов (context_dropped), в ответе 3 примера из 4"
+    },
+    "limit": {
+      "grade": "full",
+      "supported": true,
+      "comment": "лимит 2 вызова: два search_docs в одном шаге исчерпали лимит, finish_search получен отдельным шагом, ответ полный"
+    }
+  }
+}

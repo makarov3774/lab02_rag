@@ -1,0 +1,2673 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "mode": "agent",
+    "question": "Какие условия сравнения умеет обрабатывать hash-индекс?",
+    "found_ids": [
+      "pg-11.2-03",
+      "pg-11.2-02",
+      "pg-11.10-02",
+      "pg-11.2-05",
+      "pg-11.8-04",
+      "pg-11.2-06",
+      "pg-11.2-04"
+    ],
+    "found_via": {
+      "pg-11.2-03": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.2-02": [
+        "search_docs"
+      ],
+      "pg-11.10-02": [
+        "search_docs"
+      ],
+      "pg-11.2-05": [
+        "search_docs"
+      ],
+      "pg-11.8-04": [
+        "search_docs"
+      ],
+      "pg-11.2-06": [
+        "search_docs"
+      ],
+      "pg-11.2-04": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.2-03"
+    ],
+    "context_ids": [
+      "pg-11.2-03"
+    ],
+    "context_dropped": [],
+    "context_chars": 380,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Hash-индекс может обрабатывать только простые сравнения на равенство (используя оператор =).",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.2-03"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.2-03",
+        "section": "11.2.2. Hash",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-HASH",
+        "file": "docs/indexes/index-types.md",
+        "lines": "28-34"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 2.43,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Какие условия сравнения умеет обрабатывать hash-индекс?"
+      },
+      {
+        "t": 0.508,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "hash index supported comparison operators equality"
+        },
+        "new_ids": [
+          "pg-11.2-03",
+          "pg-11.2-02",
+          "pg-11.10-02",
+          "pg-11.2-05",
+          "pg-11.8-04",
+          "pg-11.2-06"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.215,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/index-types.md",
+          "start_line": 28,
+          "end_line": 40
+        },
+        "new_ids": [
+          "pg-11.2-04"
+        ],
+        "seen_ids": [
+          "pg-11.2-03"
+        ],
+        "lines": "docs/indexes/index-types.md:28-40"
+      },
+      {
+        "t": 1.87,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.2-03"
+        ],
+        "reason": "Документация прямо указывает, что hash-индекс обрабатывает только сравнение на равенство (=)."
+      },
+      {
+        "t": 2.444,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.2-03"
+        ]
+      },
+      {
+        "t": 2.444,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "mode": "agent",
+    "question": "Сколько столбцов максимум может быть в индексе и какие типы индексов допускают несколько ключевых столбцов?",
+    "found_ids": [
+      "pg-11.3-01",
+      "pg-11.3-04",
+      "pg-11.3-02",
+      "pg-11.6-01",
+      "pg-11.9-05",
+      "pg-11.5-01",
+      "pg-11.2-07",
+      "pg-14.1-22",
+      "pg-11.10-01",
+      "pg-11.8-05",
+      "pg-11.12-02",
+      "pg-11.3-03"
+    ],
+    "found_via": {
+      "pg-11.3-01": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.3-04": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.3-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.6-01": [
+        "search_docs"
+      ],
+      "pg-11.9-05": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-11.5-01": [
+        "search_docs"
+      ],
+      "pg-11.2-07": [
+        "search_fulltext"
+      ],
+      "pg-14.1-22": [
+        "search_fulltext"
+      ],
+      "pg-11.10-01": [
+        "search_fulltext"
+      ],
+      "pg-11.8-05": [
+        "search_fulltext"
+      ],
+      "pg-11.12-02": [
+        "search_fulltext"
+      ],
+      "pg-11.3-03": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.3-01"
+    ],
+    "context_ids": [
+      "pg-11.3-01"
+    ],
+    "context_dropped": [],
+    "context_chars": 1006,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Максимальное количество столбцов в индексе составляет 32, включая столбцы, добавленные с помощью INCLUDE. Несколько ключевых столбцов поддерживаются только типами индексов B-tree, GiST, GIN и BRIN.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.3-01"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.3-01",
+        "section": "11.3. Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+        "file": "docs/indexes/multicolumn-indexes.md",
+        "lines": "6-30"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 4.69,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько столбцов максимум может быть в индексе и какие типы индексов допускают несколько ключевых столбцов?"
+      },
+      {
+        "t": 1.099,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "maximum number of columns in an index"
+        },
+        "new_ids": [
+          "pg-11.3-01",
+          "pg-11.3-04",
+          "pg-11.3-02",
+          "pg-11.6-01",
+          "pg-11.9-05",
+          "pg-11.5-01"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.099,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "maximum number of columns index"
+        },
+        "new_ids": [
+          "pg-11.2-07",
+          "pg-14.1-22",
+          "pg-11.10-01",
+          "pg-11.8-05",
+          "pg-11.12-02"
+        ],
+        "seen_ids": [
+          "pg-11.9-05"
+        ]
+      },
+      {
+        "t": 2.268,
+        "step": "thought",
+        "turn": 2,
+        "text": "Нашёл раздел 11.3 про мультиколонковые индексы. Прочитаю его целиком, чтобы увидеть полный список типов индексов, допускающих несколько столбцов, и упоминание лимита."
+      },
+      {
+        "t": 2.269,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/multicolumn-indexes.md"
+        },
+        "new_ids": [
+          "pg-11.3-03"
+        ],
+        "seen_ids": [
+          "pg-11.3-01",
+          "pg-11.3-02",
+          "pg-11.3-04"
+        ],
+        "lines": "docs/indexes/multicolumn-indexes.md:1-43"
+      },
+      {
+        "t": 3.802,
+        "step": "thought",
+        "turn": 3,
+        "text": "Нашёл полный ответ в разделе 11.3: лимит 32 столбца (включая INCLUDE) и список типов, поддерживающих несколько ключевых столбцов (B-tree, GiST, GIN, BRIN)."
+      },
+      {
+        "t": 3.802,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.3-01"
+        ],
+        "reason": "Раздел 11.3 прямо указывает лимит 32 столбца (включая INCLUDE) и перечисляет типы индексов, поддерживающие несколько ключевых столбцов: B-tree, GiST, GIN, BRIN."
+      },
+      {
+        "t": 4.708,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.3-01"
+        ]
+      },
+      {
+        "t": 4.708,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "mode": "agent",
+    "question": "Что меняется, если выполнить EXPLAIN с опцией ANALYZE?",
+    "found_ids": [
+      "pg-14.1-31",
+      "pg-14.1-23",
+      "pg-14.1-21",
+      "pg-14.1-27",
+      "pg-14.1-30",
+      "pg-14.1-33",
+      "pg-14.1-22"
+    ],
+    "found_via": {
+      "pg-14.1-31": [
+        "search_docs"
+      ],
+      "pg-14.1-23": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-21": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-27": [
+        "search_docs"
+      ],
+      "pg-14.1-30": [
+        "search_docs"
+      ],
+      "pg-14.1-33": [
+        "search_docs"
+      ],
+      "pg-14.1-22": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-14.1-21",
+      "pg-14.1-22",
+      "pg-14.1-23",
+      "pg-14.1-27",
+      "pg-14.1-30"
+    ],
+    "context_ids": [
+      "pg-14.1-21",
+      "pg-14.1-22",
+      "pg-14.1-23",
+      "pg-14.1-27",
+      "pg-14.1-30"
+    ],
+    "context_dropped": [],
+    "context_chars": 6821,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "При использовании опции ANALYZE команда EXPLAIN фактически выполняет запрос, а затем отображает фактическое количество строк и фактическое время выполнения, накопленное в каждом узле плана, наряду с теми же оценками, которые показывает обычный EXPLAIN. Также опция может отображать дополнительные статистические данные выполнения, такие как информация для узлов Sort и Hash. Важно учитывать, что поскольку запрос выполняется, любые побочные эффекты произойдут как обычно, хотя результаты запроса будут отброшены в пользу вывода данных EXPLAIN.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-14.1-21",
+      "pg-14.1-23",
+      "pg-14.1-27"
+    ],
+    "sources": [
+      {
+        "id": "pg-14.1-21",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "343-364"
+      },
+      {
+        "id": "pg-14.1-23",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "370-394"
+      },
+      {
+        "id": "pg-14.1-27",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "471-492"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 5.32,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Что меняется, если выполнить EXPLAIN с опцией ANALYZE?"
+      },
+      {
+        "t": 0.663,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "EXPLAIN ANALYZE что показывает, отличие от обычного EXPLAIN"
+        },
+        "new_ids": [
+          "pg-14.1-31",
+          "pg-14.1-23",
+          "pg-14.1-21",
+          "pg-14.1-27",
+          "pg-14.1-30",
+          "pg-14.1-33"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.687,
+        "step": "thought",
+        "turn": 2,
+        "text": "Нашел ключевые фрагменты. Прочитаю основной раздел 14.1.2, чтобы убедиться в полноте."
+      },
+      {
+        "t": 1.689,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 343,
+          "end_line": 394
+        },
+        "new_ids": [
+          "pg-14.1-22"
+        ],
+        "seen_ids": [
+          "pg-14.1-21",
+          "pg-14.1-23"
+        ],
+        "lines": "docs/query-plans/using-explain.md:343-394"
+      },
+      {
+        "t": 3.421,
+        "step": "thought",
+        "turn": 3,
+        "text": "Данных достаточно: есть основной фрагмент о том, что делает ANALYZE, плюс детали про loops, дополнительные статистики и side-effects."
+      },
+      {
+        "t": 3.421,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-14.1-21",
+          "pg-14.1-22",
+          "pg-14.1-23",
+          "pg-14.1-27",
+          "pg-14.1-30"
+        ],
+        "reason": "Найдены фрагменты, описывающие, что EXPLAIN ANALYZE реально выполняет запрос и показывает фактические времена, число строк, loops, дополнительные статистики и side-effects."
+      },
+      {
+        "t": 5.327,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-14.1-21",
+          "pg-14.1-23",
+          "pg-14.1-27"
+        ]
+      },
+      {
+        "t": 5.327,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "paraphrased",
+    "mode": "agent",
+    "question": "Как СУБД выполняет условие с OR по двум разным столбцам, если у каждого столбца есть свой отдельный индекс?",
+    "found_ids": [
+      "pg-14.1-10",
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-06",
+      "pg-11.4-03",
+      "pg-14.1-07",
+      "pg-11.5-03",
+      "pg-14.1-33"
+    ],
+    "found_via": {
+      "pg-14.1-10": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.5-01": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.5-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-06": [
+        "search_docs"
+      ],
+      "pg-11.4-03": [
+        "search_docs"
+      ],
+      "pg-14.1-07": [
+        "search_docs"
+      ],
+      "pg-11.5-03": [
+        "read_file"
+      ],
+      "pg-14.1-33": [
+        "grep_corpus"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10",
+      "pg-14.1-33"
+    ],
+    "context_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10",
+      "pg-14.1-33"
+    ],
+    "context_dropped": [],
+    "context_chars": 5311,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "PostgreSQL может объединять несколько индексов для обработки условий, которые нельзя реализовать одним сканированием индекса. Для условия с OR по двум разным столбцам система выполняет сканирование каждого необходимого индекса и формирует в памяти битовые карты (bitmap), указывающие на расположение строк таблицы, соответствующих условиям каждого индекса. Затем эти битовые карты объединяются с помощью операции OR. После этого фактические строки таблицы посещаются и возвращаются в физическом порядке. Поскольку порядок строк в исходных индексах теряется, при наличии в запросе оператора ORDER BY потребуется отдельный шаг сортировки.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.5-01",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "6-10"
+      },
+      {
+        "id": "pg-11.5-02",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "12-12"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 6,
+    "tool_calls": {
+      "search_docs": 1,
+      "read_file": 2,
+      "grep_corpus": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 7.77,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как СУБД выполняет условие с OR по двум разным столбцам, если у каждого столбца есть свой отдельный индекс?"
+      },
+      {
+        "t": 1.023,
+        "step": "thought",
+        "turn": 1,
+        "text": "Нужно найти, как PostgreSQL обрабатывает OR-условие по разным столбцам с отдельными индексами — это тема bitmap OR / bitmap heap scan. Начну с семантического поиска."
+      },
+      {
+        "t": 1.117,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "OR condition on two different columns each with its own index, bitmap OR scan"
+        },
+        "new_ids": [
+          "pg-14.1-10",
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-14.1-06",
+          "pg-11.4-03",
+          "pg-14.1-07"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 2.053,
+        "step": "thought",
+        "turn": 2,
+        "text": "Нашёл ключевые фрагменты. Прочитаю раздел 11.5 целиком, чтобы получить полное описание механизма bitmap OR."
+      },
+      {
+        "t": 2.054,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/combining-multiple-indexes.md"
+        },
+        "new_ids": [
+          "pg-11.5-03"
+        ],
+        "seen_ids": [
+          "pg-11.5-01",
+          "pg-11.5-02"
+        ],
+        "lines": "docs/indexes/combining-multiple-indexes.md:1-15"
+      },
+      {
+        "t": 3.179,
+        "step": "thought",
+        "turn": 3,
+        "text": "Достаточно данных: раздел 11.5 описывает механизм bitmap-сканирования и OR-комбинации, а фрагмент 14.1 показывает пример плана с BitmapOr. Проверю, есть ли в EXPLAIN-разделе явный пример BitmapOr для OR-условия."
+      },
+      {
+        "t": 3.186,
+        "step": "tool",
+        "turn": 3,
+        "call": 3,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "BitmapOr"
+        },
+        "new_ids": [
+          "pg-14.1-33"
+        ],
+        "seen_ids": [],
+        "matches": [
+          "docs/query-plans/using-explain.md:550"
+        ],
+        "total": 1
+      },
+      {
+        "t": 3.853,
+        "step": "tool",
+        "turn": 4,
+        "call": 4,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 146,
+          "end_line": 175
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-14.1-10"
+        ],
+        "lines": "docs/query-plans/using-explain.md:146-175"
+      },
+      {
+        "t": 5.734,
+        "step": "thought",
+        "turn": 5,
+        "text": "Данных достаточно. Раздел 11.5 описывает механизм bitmap-комбинации индексов (включая OR), а раздел 14.1 показывает, как это выглядит в плане (BitmapAnd/BitmapOr + Bitmap Heap Scan)."
+      },
+      {
+        "t": 5.734,
+        "step": "finish",
+        "turn": 5,
+        "evidence_ids": [
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-14.1-10",
+          "pg-14.1-33"
+        ],
+        "reason": "Раздел 11.5 описывает механизм bitmap-сканирования и OR-комбинации индексов, раздел 14.1 показывает соответствующие узлы плана (BitmapOr/BitmapAnd + Bitmap Heap Scan)."
+      },
+      {
+        "t": 7.782,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.5-01",
+          "pg-11.5-02"
+        ]
+      },
+      {
+        "t": 7.782,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "paraphrased",
+    "mode": "agent",
+    "question": "Можно ли проиндексировать не всю таблицу, а только часто запрашиваемые строки, например неоплаченные заказы?",
+    "found_ids": [
+      "pg-11.8-01",
+      "pg-11.8-05",
+      "pg-11.8-04",
+      "pg-11.9-07",
+      "pg-11.8-02",
+      "pg-11.8-06",
+      "pg-11.8-03"
+    ],
+    "found_via": {
+      "pg-11.8-01": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.8-05": [
+        "search_docs"
+      ],
+      "pg-11.8-04": [
+        "search_docs"
+      ],
+      "pg-11.9-07": [
+        "search_docs"
+      ],
+      "pg-11.8-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.8-06": [
+        "search_docs"
+      ],
+      "pg-11.8-03": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.8-01",
+      "pg-11.8-02",
+      "pg-11.8-03"
+    ],
+    "context_ids": [
+      "pg-11.8-01",
+      "pg-11.8-02",
+      "pg-11.8-03"
+    ],
+    "context_dropped": [],
+    "context_chars": 4318,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Да, можно. Для этого используются частичные индексы (partial indexes), которые создаются только над подмножеством строк таблицы, удовлетворяющим определенному условию (предикату). В документации приведен пример создания индекса на столбец order_nr только для строк, где billed is not true (неоплаченные заказы), что позволяет улучшить производительность запросов, работающих именно с этими строками.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.8-01",
+      "pg-11.8-03"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.8-01",
+        "section": "11.8. Partial Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+        "file": "docs/indexes/partial-indexes.md",
+        "lines": "6-24"
+      },
+      {
+        "id": "pg-11.8-03",
+        "section": "11.8. Partial Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+        "file": "docs/indexes/partial-indexes.md",
+        "lines": "56-83"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 4.06,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Можно ли проиндексировать не всю таблицу, а только часто запрашиваемые строки, например неоплаченные заказы?"
+      },
+      {
+        "t": 0.667,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "индексировать только часть строк таблицы, частичный индекс по условию"
+        },
+        "new_ids": [
+          "pg-11.8-01",
+          "pg-11.8-05",
+          "pg-11.8-04",
+          "pg-11.9-07",
+          "pg-11.8-02",
+          "pg-11.8-06"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.424,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 85
+        },
+        "new_ids": [
+          "pg-11.8-03"
+        ],
+        "seen_ids": [
+          "pg-11.8-01",
+          "pg-11.8-02"
+        ],
+        "lines": "docs/indexes/partial-indexes.md:1-80"
+      },
+      {
+        "t": 2.624,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.8-01",
+          "pg-11.8-02",
+          "pg-11.8-03"
+        ],
+        "reason": "Документация 11.8 Partial Indexes прямо описывает индексирование подмножества строк, включая пример с неоплаченными (unbilled) заказами."
+      },
+      {
+        "t": 4.088,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.8-01",
+          "pg-11.8-03"
+        ]
+      },
+      {
+        "t": 4.088,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "paraphrased",
+    "mode": "agent",
+    "question": "Можно ли ускорить поиск без учета регистра букв, если в условии запроса к столбцу применяется функция?",
+    "found_ids": [
+      "pg-11.7-01",
+      "pg-11.2-02",
+      "pg-11.7-02",
+      "pg-11.1-02",
+      "pg-11.2-06",
+      "pg-11.9-06"
+    ],
+    "found_via": {
+      "pg-11.7-01": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.2-02": [
+        "search_docs"
+      ],
+      "pg-11.7-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.1-02": [
+        "search_docs"
+      ],
+      "pg-11.2-06": [
+        "search_docs"
+      ],
+      "pg-11.9-06": [
+        "search_docs"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.7-01",
+      "pg-11.7-02"
+    ],
+    "context_ids": [
+      "pg-11.7-01",
+      "pg-11.7-02"
+    ],
+    "context_dropped": [],
+    "context_chars": 2167,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Да, поиск без учета регистра букв можно ускорить, создав индекс на выражение, которое применяет функцию (например, lower) к столбцу. Например, для запроса SELECT * FROM test1 WHERE lower(col1) = 'value' можно создать индекс с помощью команды CREATE INDEX test1_lower_col1_idx ON test1 (lower(col1)). В этом случае система рассматривает условие как сравнение с константой, что обеспечивает скорость поиска, эквивалентную простому индексному запросу. Однако следует учитывать, что такие индексы дороже в обслуживании, так как выражение вычисляется при каждом вставке и обновлении (кроме HOT-обновлений).",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.7-01",
+      "pg-11.7-02"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.7-01",
+        "section": "11.7. Indexes on Expressions",
+        "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+        "file": "docs/indexes/indexes-on-expressions.md",
+        "lines": "6-36"
+      },
+      {
+        "id": "pg-11.7-02",
+        "section": "11.7. Indexes on Expressions",
+        "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+        "file": "docs/indexes/indexes-on-expressions.md",
+        "lines": "38-38"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 4.4,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Можно ли ускорить поиск без учета регистра букв, если в условии запроса к столбцу применяется функция?"
+      },
+      {
+        "t": 0.719,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "case insensitive search with function applied to column, expression index, lower()"
+        },
+        "new_ids": [
+          "pg-11.7-01",
+          "pg-11.2-02",
+          "pg-11.7-02",
+          "pg-11.1-02",
+          "pg-11.2-06",
+          "pg-11.9-06"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.314,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/indexes-on-expressions.md"
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.7-01",
+          "pg-11.7-02"
+        ],
+        "lines": "docs/indexes/indexes-on-expressions.md:1-39"
+      },
+      {
+        "t": 2.399,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.7-01",
+          "pg-11.7-02"
+        ],
+        "reason": "Раздел 11.7 прямо описывает индекс на выражении lower(col1) для case-insensitive поиска и объясняет, что при таком индексе запрос выполняется со скоростью обычного индексного поиска."
+      },
+      {
+        "t": 4.412,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.7-01",
+          "pg-11.7-02"
+        ]
+      },
+      {
+        "t": 4.412,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "multi_source",
+    "mode": "agent",
+    "question": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?",
+    "found_ids": [
+      "pg-11.9-04",
+      "pg-11.9-06",
+      "pg-11.9-05",
+      "pg-11.9-02",
+      "pg-11.9-07",
+      "pg-11.9-03",
+      "pg-11.9-01",
+      "pg-11.4-03",
+      "pg-14.1-19",
+      "pg-14.1-20"
+    ],
+    "found_via": {
+      "pg-11.9-04": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.9-06": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.9-05": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.9-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.9-07": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.9-03": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.9-01": [
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.4-03": [
+        "search_fulltext"
+      ],
+      "pg-14.1-19": [
+        "grep_corpus",
+        "read_file"
+      ],
+      "pg-14.1-20": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.9-02",
+      "pg-11.9-04",
+      "pg-11.9-05",
+      "pg-14.1-19"
+    ],
+    "context_ids": [
+      "pg-11.9-02",
+      "pg-11.9-04",
+      "pg-11.9-05",
+      "pg-14.1-19"
+    ],
+    "context_dropped": [],
+    "context_chars": 5918,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Чтобы запрос обходился без чтения таблицы (heap), необходимо создать покрывающий индекс, который включает все столбцы, используемые в запросе. Это делается с помощью оператора `INCLUDE`, который позволяет добавить дополнительные столбцы в индекс, не являющиеся частью ключа поиска. Например, для запроса `SELECT y FROM tab WHERE x = 'key'` создается индекс: `CREATE INDEX tab_x_y ON tab(x) INCLUDE (y);`. В этом случае столбец `y` хранится в индексе, и PostgreSQL может выполнить index-only scan, не обращаясь к таблице. В плане выполнения запроса (EXPLAIN) такой тип сканирования отображается как узел `Index Only Scan`.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.9-02",
+      "pg-11.9-04",
+      "pg-14.1-19"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.9-02",
+        "section": "11.9. Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "lines": "10-23"
+      },
+      {
+        "id": "pg-11.9-04",
+        "section": "11.9. Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+        "file": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "lines": "27-47"
+      },
+      {
+        "id": "pg-14.1-19",
+        "section": "14.1.1. EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "307-323"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 8,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 4,
+      "grep_corpus": 1
+    },
+    "stop_reason": "tool_limit",
+    "seconds": 9.31,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?"
+      },
+      {
+        "t": 0.993,
+        "step": "thought",
+        "turn": 1,
+        "text": "Нужно найти информацию о покрывающих индексах (covering indexes) и узле плана \"Index Only Scan\". Начну с семантического поиска."
+      },
+      {
+        "t": 1.077,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "covering index index only scan INCLUDE columns"
+        },
+        "new_ids": [
+          "pg-11.9-04",
+          "pg-11.9-06",
+          "pg-11.9-05",
+          "pg-11.9-02",
+          "pg-11.9-07",
+          "pg-11.9-03"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.077,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "Index Only Scan covering index INCLUDE"
+        },
+        "new_ids": [
+          "pg-11.9-01",
+          "pg-11.4-03"
+        ],
+        "seen_ids": [
+          "pg-11.9-04",
+          "pg-11.9-06",
+          "pg-11.9-05",
+          "pg-11.9-07"
+        ]
+      },
+      {
+        "t": 2.001,
+        "step": "thought",
+        "turn": 2,
+        "text": "Отлично, нашёл раздел 11.9. Теперь прочитаю полный файл, чтобы получить все детали, включая примеры с INCLUDE и упоминание узла плана."
+      },
+      {
+        "t": 2.003,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 1,
+          "end_line": 80
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.9-01",
+          "pg-11.9-02",
+          "pg-11.9-03",
+          "pg-11.9-04",
+          "pg-11.9-05",
+          "pg-11.9-06",
+          "pg-11.9-07"
+        ],
+        "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:1-80"
+      },
+      {
+        "t": 3.072,
+        "step": "tool",
+        "turn": 3,
+        "call": 4,
+        "tool": "read_file",
+        "args": {
+          "end_line": 160,
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 81
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.9-07"
+        ],
+        "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:81-91"
+      },
+      {
+        "t": 3.889,
+        "step": "thought",
+        "turn": 4,
+        "text": "Теперь посмотрю, есть ли в разделе 14.1 (EXPLAIN) упоминание узла \"Index Only Scan\" в планах."
+      },
+      {
+        "t": 3.893,
+        "step": "tool",
+        "turn": 4,
+        "call": 5,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "Index Only Scan",
+          "path": "docs/query-plans"
+        },
+        "new_ids": [
+          "pg-14.1-19"
+        ],
+        "seen_ids": [],
+        "matches": [
+          "docs/query-plans/using-explain.md:319"
+        ],
+        "total": 1
+      },
+      {
+        "t": 4.517,
+        "step": "tool",
+        "turn": 5,
+        "call": 6,
+        "tool": "read_file",
+        "args": {
+          "end_line": 330,
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 310
+        },
+        "new_ids": [
+          "pg-14.1-20"
+        ],
+        "seen_ids": [
+          "pg-14.1-19"
+        ],
+        "lines": "docs/query-plans/using-explain.md:310-330"
+      },
+      {
+        "t": 5.482,
+        "step": "thought",
+        "turn": 6,
+        "text": "Теперь у меня есть все необходимые фрагменты. Давайте также посмотрим на строки 27-47 файла 11.9, где описывается создание covering index с INCLUDE."
+      },
+      {
+        "t": 5.484,
+        "step": "tool",
+        "turn": 6,
+        "call": 7,
+        "tool": "read_file",
+        "args": {
+          "end_line": 60,
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 27
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.9-04",
+          "pg-11.9-05"
+        ],
+        "lines": "docs/indexes/index-only-scans-and-covering-indexes.md:27-60"
+      },
+      {
+        "t": 7.178,
+        "step": "finish",
+        "turn": 7,
+        "evidence_ids": [
+          "pg-11.9-02",
+          "pg-11.9-04",
+          "pg-11.9-05",
+          "pg-14.1-19"
+        ],
+        "reason": "Данных достаточно: раздел 11.9 описывает создание covering index через INCLUDE и условия для index-only scan, а раздел 14.1 показывает узел \"Index Only Scan\" в выводе EXPLAIN."
+      },
+      {
+        "t": 7.178,
+        "step": "stop",
+        "reason": "исчерпан лимит 7 вызовов"
+      },
+      {
+        "t": 9.325,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.9-02",
+          "pg-11.9-04",
+          "pg-14.1-19"
+        ]
+      },
+      {
+        "t": 9.325,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "tool_limit"
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "multi_source",
+    "mode": "agent",
+    "question": "Как PostgreSQL объединяет несколько индексов в одном запросе и как это выглядит в плане EXPLAIN?",
+    "found_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10",
+      "pg-14.1-07",
+      "pg-14.1-06",
+      "pg-11.9-04",
+      "pg-14.1-11",
+      "pg-11.6-01",
+      "pg-11.9-01",
+      "pg-11.5-03"
+    ],
+    "found_via": {
+      "pg-11.5-01": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.5-02": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-14.1-10": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-14.1-07": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-14.1-06": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-11.9-04": [
+        "search_docs"
+      ],
+      "pg-14.1-11": [
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.6-01": [
+        "search_fulltext"
+      ],
+      "pg-11.9-01": [
+        "search_fulltext"
+      ],
+      "pg-11.5-03": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10"
+    ],
+    "context_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10"
+    ],
+    "context_dropped": [],
+    "context_chars": 3674,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "PostgreSQL объединяет несколько индексов, сканируя каждый необходимый индекс и создавая в памяти битовые карты (bitmap), которые указывают на расположение строк таблицы, соответствующих условиям данного индекса. Затем эти битовые карты объединяются с помощью операций AND и OR в соответствии с условиями запроса. После этого фактические строки таблицы посещаются и возвращаются в физическом порядке, что приводит к потере порядка сортировки исходных индексов; если в запросе есть ORDER BY, потребуется отдельный шаг сортировки.\n\nВ плане EXPLAIN такое объединение выглядит как узел BitmapAnd (или BitmapOr), который имеет в качестве дочерних узлов несколько Bitmap Index Scan. Например, для запроса с условием AND по двум разным индексам план содержит Bitmap Heap Scan, внутри которого находится BitmapAnd, объединяющий результаты двух Bitmap Index Scan по соответствующим индексам.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.5-01",
+      "pg-11.5-02",
+      "pg-14.1-10"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.5-01",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "6-10"
+      },
+      {
+        "id": "pg-11.5-02",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+        "file": "docs/indexes/combining-multiple-indexes.md",
+        "lines": "12-12"
+      },
+      {
+        "id": "pg-14.1-10",
+        "section": "14.1.1. EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "146-175"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 1,
+      "search_fulltext": 1,
+      "read_file": 2
+    },
+    "stop_reason": "finish_search",
+    "seconds": 7.54,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Как PostgreSQL объединяет несколько индексов в одном запросе и как это выглядит в плане EXPLAIN?"
+      },
+      {
+        "t": 1.245,
+        "step": "thought",
+        "turn": 1,
+        "text": "Нужно найти информацию о комбинировании нескольких индексов (index condition, bitmap index scan, index-only scan) и о том, как это отображается в плане EXPLAIN. Начну с семантического поиска по смыслу."
+      },
+      {
+        "t": 1.345,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "combining multiple indexes in a single query, bitmap index scan, index condition"
+        },
+        "new_ids": [
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-14.1-10",
+          "pg-14.1-07",
+          "pg-14.1-06",
+          "pg-11.9-04"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.345,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "multiple indexes bitmap index scan EXPLAIN plan",
+          "k": 8
+        },
+        "new_ids": [
+          "pg-14.1-11",
+          "pg-11.6-01",
+          "pg-11.9-01"
+        ],
+        "seen_ids": [
+          "pg-11.5-02",
+          "pg-11.5-01",
+          "pg-14.1-10",
+          "pg-14.1-06",
+          "pg-14.1-07"
+        ]
+      },
+      {
+        "t": 2.906,
+        "step": "thought",
+        "turn": 2,
+        "text": "Отлично, нашлись ключевые фрагменты. Теперь прочитаю полный текст раздела 11.5 и пример EXPLAIN с BitmapAnd/BitmapOr, чтобы убедиться, что данные полные."
+      },
+      {
+        "t": 2.907,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/combining-multiple-indexes.md"
+        },
+        "new_ids": [
+          "pg-11.5-03"
+        ],
+        "seen_ids": [
+          "pg-11.5-01",
+          "pg-11.5-02"
+        ],
+        "lines": "docs/indexes/combining-multiple-indexes.md:1-15"
+      },
+      {
+        "t": 2.909,
+        "step": "tool",
+        "turn": 2,
+        "call": 4,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 146,
+          "end_line": 195
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-14.1-10",
+          "pg-14.1-11"
+        ],
+        "lines": "docs/query-plans/using-explain.md:146-195"
+      },
+      {
+        "t": 4.804,
+        "step": "thought",
+        "turn": 3,
+        "text": "Данных достаточно: есть полное описание механизма комбинирования индексов (раздел 11.5) и конкретный пример EXPLAIN с BitmapAnd (раздел 14.1)."
+      },
+      {
+        "t": 4.804,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-14.1-10"
+        ],
+        "reason": "Найдены полный текст раздела 11.5 о комбинировании индексов (bitmap AND/OR) и пример EXPLAIN с BitmapAnd/Bitmap Index Scan из раздела 14.1 — данных достаточно для ответа."
+      },
+      {
+        "t": 7.557,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.5-01",
+          "pg-11.5-02",
+          "pg-14.1-10"
+        ]
+      },
+      {
+        "t": 7.557,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "multi_source",
+    "mode": "agent",
+    "question": "Зачем перед анализом использования индексов выполнять ANALYZE и как по EXPLAIN ANALYZE сравнить оценки планировщика с фактическими значениями?",
+    "found_ids": [
+      "pg-11.12-02",
+      "pg-14.1-31",
+      "pg-14.1-10",
+      "pg-14.1-27",
+      "pg-11.12-01",
+      "pg-14.1-23",
+      "pg-14.1-21",
+      "pg-14.1-22",
+      "pg-14.1-02"
+    ],
+    "found_via": {
+      "pg-11.12-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-31": [
+        "search_docs"
+      ],
+      "pg-14.1-10": [
+        "search_docs"
+      ],
+      "pg-14.1-27": [
+        "search_docs"
+      ],
+      "pg-11.12-01": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-23": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-21": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-22": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-02": [
+        "search_docs"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.12-02",
+      "pg-14.1-21",
+      "pg-14.1-22",
+      "pg-14.1-23"
+    ],
+    "context_ids": [
+      "pg-11.12-02",
+      "pg-14.1-21",
+      "pg-14.1-22",
+      "pg-14.1-23"
+    ],
+    "context_dropped": [],
+    "context_chars": 7575,
+    "status": "answered",
+    "outcome": "ok",
+    "answer": "Перед анализом использования индексов необходимо выполнить команду ANALYZE, так как она собирает статистику о распределении значений в таблице. Эта информация требуется планировщику для оценки количества строк, возвращаемых запросом, и назначения реалистичных затрат на каждый возможный план запроса. Без реальной статистики используются значения по умолчанию, которые почти наверняка будут неточными, что делает анализ использования индексов бессмысленным.\n\nДля сравнения оценок планировщика с фактическими значениями используется команда EXPLAIN ANALYZE. Она фактически выполняет запрос и отображает фактическое количество строк (actual rows) и фактическое время выполнения (actual time) для каждого узла плана, а также оценки затрат (cost) и количества строк (rows), которые показывает обычный EXPLAIN. При сравнении важно обращать внимание на то, насколько близки оценочные количества строк к реальным. Значения 'actual time' измеряются в миллисекундах реального времени, тогда как оценки 'cost' выражены в произвольных единицах, поэтому они вряд ли будут совпадать. Если узел плана выполняется несколько раз (например, во вложенных циклах), значения 'actual time' и 'rows' являются средними на одно выполнение, а общее количество выполнений указано в поле 'loops'.",
+    "not_covered": null,
+    "source_ids": [
+      "pg-11.12-02",
+      "pg-14.1-21",
+      "pg-14.1-22"
+    ],
+    "sources": [
+      {
+        "id": "pg-11.12-02",
+        "section": "11.12. Examining Index Usage",
+        "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE",
+        "file": "docs/indexes/examining-index-usage.md",
+        "lines": "10-19"
+      },
+      {
+        "id": "pg-14.1-21",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "343-364"
+      },
+      {
+        "id": "pg-14.1-22",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+        "file": "docs/query-plans/using-explain.md",
+        "lines": "366-368"
+      }
+    ],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 4,
+    "tool_calls": {
+      "search_docs": 2,
+      "read_file": 2
+    },
+    "stop_reason": "finish_search",
+    "seconds": 7.78,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Зачем перед анализом использования индексов выполнять ANALYZE и как по EXPLAIN ANALYZE сравнить оценки планировщика с фактическими значениями?"
+      },
+      {
+        "t": 1.015,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "зачем выполнять ANALYZE перед анализом использования индексов, статистика планировщика"
+        },
+        "new_ids": [
+          "pg-11.12-02",
+          "pg-14.1-31",
+          "pg-14.1-10",
+          "pg-14.1-27",
+          "pg-11.12-01",
+          "pg-14.1-23"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.048,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_docs",
+        "args": {
+          "query": "EXPLAIN ANALYZE сравнение оценок планировщика с фактическими значениями rows actual"
+        },
+        "new_ids": [
+          "pg-14.1-21",
+          "pg-14.1-22",
+          "pg-14.1-02"
+        ],
+        "seen_ids": [
+          "pg-14.1-23",
+          "pg-14.1-31",
+          "pg-14.1-27"
+        ]
+      },
+      {
+        "t": 2.562,
+        "step": "thought",
+        "turn": 2,
+        "text": "Нашёл ключевые фрагменты. Прочитаю их целиком, чтобы убедиться, что текст подтверждает обе части ответа."
+      },
+      {
+        "t": 2.563,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/examining-index-usage.md",
+          "start_line": 1,
+          "end_line": 40
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.12-01",
+          "pg-11.12-02"
+        ],
+        "lines": "docs/indexes/examining-index-usage.md:1-20"
+      },
+      {
+        "t": 2.565,
+        "step": "tool",
+        "turn": 2,
+        "call": 4,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 343,
+          "end_line": 395
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-14.1-21",
+          "pg-14.1-22",
+          "pg-14.1-23"
+        ],
+        "lines": "docs/query-plans/using-explain.md:343-395"
+      },
+      {
+        "t": 4.421,
+        "step": "thought",
+        "turn": 3,
+        "text": "Данных достаточно: обе части вопроса подтверждены документацией."
+      },
+      {
+        "t": 4.421,
+        "step": "finish",
+        "turn": 3,
+        "evidence_ids": [
+          "pg-11.12-02",
+          "pg-14.1-21",
+          "pg-14.1-22",
+          "pg-14.1-23"
+        ],
+        "reason": "Найдены фрагменты: 11.12 объясняет, зачем сначала ANALYZE (статистика для реалистичных оценок стоимости), 14.1.2 показывает, как EXPLAIN ANALYZE выводит фактические rows/time рядом с оценками и что сравнивать."
+      },
+      {
+        "t": 7.797,
+        "step": "answer",
+        "attempt": 1,
+        "status": "answered",
+        "ids": [
+          "pg-11.12-02",
+          "pg-14.1-21",
+          "pg-14.1-22"
+        ]
+      },
+      {
+        "t": 7.797,
+        "step": "done",
+        "status": "answered",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "no_answer",
+    "mode": "agent",
+    "question": "Сколько оперативной памяти нужно серверу, чтобы все индексы моей базы помещались в кэш?",
+    "found_ids": [
+      "pg-11.2-03",
+      "pg-11.9-01",
+      "pg-14.1-27",
+      "pg-14.1-19",
+      "pg-11.5-02",
+      "pg-14.1-26",
+      "pg-11.9-03",
+      "pg-11.9-05",
+      "pg-11.8-01",
+      "pg-11.8-05",
+      "pg-14.1-12",
+      "pg-11.8-07",
+      "pg-11.3-01",
+      "pg-14.1-11",
+      "pg-14.1-25",
+      "pg-11.2-05"
+    ],
+    "found_via": {
+      "pg-11.2-03": [
+        "search_docs"
+      ],
+      "pg-11.9-01": [
+        "search_docs"
+      ],
+      "pg-14.1-27": [
+        "search_docs"
+      ],
+      "pg-14.1-19": [
+        "search_docs"
+      ],
+      "pg-11.5-02": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-14.1-26": [
+        "search_docs"
+      ],
+      "pg-11.9-03": [
+        "search_fulltext",
+        "grep_corpus"
+      ],
+      "pg-11.9-05": [
+        "search_fulltext"
+      ],
+      "pg-11.8-01": [
+        "search_fulltext"
+      ],
+      "pg-11.8-05": [
+        "search_fulltext"
+      ],
+      "pg-14.1-12": [
+        "search_fulltext"
+      ],
+      "pg-11.8-07": [
+        "search_docs"
+      ],
+      "pg-11.3-01": [
+        "search_docs"
+      ],
+      "pg-14.1-11": [
+        "search_docs"
+      ],
+      "pg-14.1-25": [
+        "search_docs"
+      ],
+      "pg-11.2-05": [
+        "search_docs"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.9-01"
+    ],
+    "context_ids": [
+      "pg-11.9-01"
+    ],
+    "context_dropped": [],
+    "context_chars": 965,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации нет информации о том, сколько оперативной памяти требуется для размещения индексов в кэше.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 2,
+      "search_fulltext": 1,
+      "list_dir": 1,
+      "grep_corpus": 2
+    },
+    "stop_reason": "finish_search",
+    "seconds": 5.23,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько оперативной памяти нужно серверу, чтобы все индексы моей базы помещались в кэш?"
+      },
+      {
+        "t": 1.008,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "сколько оперативной памяти нужно чтобы все индексы помещались в кэш shared_buffers"
+        },
+        "new_ids": [
+          "pg-11.2-03",
+          "pg-11.9-01",
+          "pg-14.1-27",
+          "pg-14.1-19",
+          "pg-11.5-02",
+          "pg-14.1-26"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.008,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "shared_buffers index cache memory size"
+        },
+        "new_ids": [
+          "pg-11.9-03",
+          "pg-11.9-05",
+          "pg-11.8-01",
+          "pg-11.8-05",
+          "pg-14.1-12"
+        ],
+        "seen_ids": [
+          "pg-11.5-02"
+        ]
+      },
+      {
+        "t": 2.021,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "list_dir",
+        "args": {
+          "path": "docs/indexes"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "entries": 12
+      },
+      {
+        "t": 2.031,
+        "step": "tool",
+        "turn": 2,
+        "call": 4,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "shared_buffers"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "matches": [],
+        "total": 0
+      },
+      {
+        "t": 3.002,
+        "step": "tool",
+        "turn": 3,
+        "call": 5,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "cache",
+          "path": "docs/indexes"
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.9-03"
+        ],
+        "matches": [
+          "docs/indexes/index-only-scans-and-covering-indexes.md:25"
+        ],
+        "total": 1
+      },
+      {
+        "t": 3.093,
+        "step": "tool",
+        "turn": 3,
+        "call": 6,
+        "tool": "search_docs",
+        "args": {
+          "query": "размер индекса на диске pg_relation_size pg_total_relation_size"
+        },
+        "new_ids": [
+          "pg-11.8-07",
+          "pg-11.3-01",
+          "pg-14.1-11",
+          "pg-14.1-25",
+          "pg-11.2-05"
+        ],
+        "seen_ids": [
+          "pg-11.9-01"
+        ]
+      },
+      {
+        "t": 4.644,
+        "step": "finish",
+        "turn": 4,
+        "evidence_ids": [
+          "pg-11.9-01"
+        ],
+        "reason": "В документации (глава 11 Indexes и 14.1 EXPLAIN) нет сведений о размере оперативной памяти, нужной для размещения индексов в кэше: параметры вроде shared_buffers и функции pg_relation_size в корпусе не упоминаются, а размер индексов зависит от данных пользователя."
+      },
+      {
+        "t": 5.247,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 5.247,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "no_answer",
+    "mode": "agent",
+    "question": "Сколько места на диске займет B-tree индекс на таблице из 50 миллионов строк?",
+    "found_ids": [
+      "pg-11.2-02",
+      "pg-11.3-02",
+      "pg-11.4-02",
+      "pg-11.2-01",
+      "pg-11.2-05",
+      "pg-11.9-06",
+      "pg-14.1-24",
+      "pg-14.1-31",
+      "pg-11.9-05",
+      "pg-11.3-04",
+      "pg-11.4-01",
+      "pg-11.2-03",
+      "pg-11.3-01",
+      "pg-11.8-07",
+      "pg-11.9-01",
+      "pg-11.2-07",
+      "pg-11.8-01",
+      "pg-11.8-05"
+    ],
+    "found_via": {
+      "pg-11.2-02": [
+        "search_docs",
+        "search_fulltext",
+        "read_file"
+      ],
+      "pg-11.3-02": [
+        "search_docs"
+      ],
+      "pg-11.4-02": [
+        "search_docs"
+      ],
+      "pg-11.2-01": [
+        "search_docs"
+      ],
+      "pg-11.2-05": [
+        "search_docs"
+      ],
+      "pg-11.9-06": [
+        "search_docs"
+      ],
+      "pg-14.1-24": [
+        "search_fulltext",
+        "grep_corpus"
+      ],
+      "pg-14.1-31": [
+        "search_fulltext"
+      ],
+      "pg-11.9-05": [
+        "search_fulltext",
+        "grep_corpus"
+      ],
+      "pg-11.3-04": [
+        "search_fulltext"
+      ],
+      "pg-11.4-01": [
+        "search_fulltext"
+      ],
+      "pg-11.2-03": [
+        "search_docs"
+      ],
+      "pg-11.3-01": [
+        "search_docs"
+      ],
+      "pg-11.8-07": [
+        "search_docs"
+      ],
+      "pg-11.9-01": [
+        "search_docs"
+      ],
+      "pg-11.2-07": [
+        "search_docs"
+      ],
+      "pg-11.8-01": [
+        "grep_corpus"
+      ],
+      "pg-11.8-05": [
+        "grep_corpus"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.2-02",
+      "pg-11.9-05"
+    ],
+    "context_ids": [
+      "pg-11.2-02",
+      "pg-11.9-05"
+    ],
+    "context_dropped": [],
+    "context_chars": 3136,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации нет информации о том, как рассчитать размер B-tree индекса на диске для таблицы с конкретным количеством строк (50 миллионов). Упоминается только, что добавление неключевых колонок увеличивает размер индекса, но формулы или примеры расчета размера отсутствуют.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 5,
+    "tool_calls": {
+      "search_docs": 2,
+      "search_fulltext": 1,
+      "grep_corpus": 2,
+      "read_file": 1
+    },
+    "stop_reason": "finish_search",
+    "seconds": 5.86,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Сколько места на диске займет B-tree индекс на таблице из 50 миллионов строк?"
+      },
+      {
+        "t": 1.152,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "размер B-tree индекса на диске, сколько места занимает индекс"
+        },
+        "new_ids": [
+          "pg-11.2-02",
+          "pg-11.3-02",
+          "pg-11.4-02",
+          "pg-11.2-01",
+          "pg-11.2-05",
+          "pg-11.9-06"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.153,
+        "step": "tool",
+        "turn": 1,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "B-tree index size disk space estimate"
+        },
+        "new_ids": [
+          "pg-14.1-24",
+          "pg-14.1-31",
+          "pg-11.9-05",
+          "pg-11.3-04",
+          "pg-11.4-01"
+        ],
+        "seen_ids": [
+          "pg-11.2-02"
+        ]
+      },
+      {
+        "t": 2.427,
+        "step": "tool",
+        "turn": 2,
+        "call": 3,
+        "tool": "search_docs",
+        "args": {
+          "query": "pg_relation_size pg_indexes_size размер индекса в байтах"
+        },
+        "new_ids": [
+          "pg-11.2-03",
+          "pg-11.3-01",
+          "pg-11.8-07",
+          "pg-11.9-01",
+          "pg-11.2-07"
+        ],
+        "seen_ids": [
+          "pg-11.2-01"
+        ]
+      },
+      {
+        "t": 2.43,
+        "step": "tool",
+        "turn": 2,
+        "call": 4,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "pg_relation_size|pg_indexes_size|pg_total_relation_size"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "matches": [],
+        "total": 0
+      },
+      {
+        "t": 3.445,
+        "step": "tool",
+        "turn": 3,
+        "call": 5,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/index-types.md",
+          "start_line": 14,
+          "end_line": 27
+        },
+        "new_ids": [],
+        "seen_ids": [
+          "pg-11.2-02"
+        ],
+        "lines": "docs/indexes/index-types.md:14-27"
+      },
+      {
+        "t": 3.456,
+        "step": "tool",
+        "turn": 3,
+        "call": 6,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "size of the index|index size|disk space"
+        },
+        "new_ids": [
+          "pg-11.8-01",
+          "pg-11.8-05"
+        ],
+        "seen_ids": [
+          "pg-11.9-05",
+          "pg-14.1-24"
+        ],
+        "matches": [
+          "docs/indexes/index-only-scans-and-covering-indexes.md:51",
+          "docs/indexes/partial-indexes.md:10",
+          "docs/indexes/partial-indexes.md:107",
+          "docs/query-plans/using-explain.md:396"
+        ],
+        "total": 4
+      },
+      {
+        "t": 4.82,
+        "step": "finish",
+        "turn": 4,
+        "evidence_ids": [
+          "pg-11.2-02",
+          "pg-11.9-05"
+        ],
+        "reason": "В документации PostgreSQL 17 нет формулы или оценки размера B-tree индекса в зависимости от числа строк; размер зависит от типа и ширины индексируемых колонок, и точный размер можно узнать только через pg_relation_size/pg_indexes_size, что в данном корпусе не описано."
+      },
+      {
+        "t": 5.872,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 5.872,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok",
+        "stop_reason": "finish_search"
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "type": "no_answer",
+    "mode": "agent",
+    "question": "Какое значение fillfactor по умолчанию у B-tree индекса и как его изменить?",
+    "found_ids": [
+      "pg-11.4-02",
+      "pg-11.2-02",
+      "pg-11.9-06",
+      "pg-11.10-02",
+      "pg-11.2-01",
+      "pg-14.1-07",
+      "pg-11.4-03",
+      "pg-11.10-01",
+      "pg-14.1-21",
+      "pg-11.6-01",
+      "pg-14.1-11",
+      "pg-14.1-09",
+      "pg-11.9-05",
+      "pg-11.2-03",
+      "pg-14.1-10",
+      "pg-11.9-04",
+      "pg-14.1-25",
+      "pg-11.2-04",
+      "pg-11.2-05",
+      "pg-11.2-06",
+      "pg-11.2-07"
+    ],
+    "found_via": {
+      "pg-11.4-02": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-11.2-02": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-11.9-06": [
+        "search_docs"
+      ],
+      "pg-11.10-02": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-11.2-01": [
+        "search_docs",
+        "search_fulltext"
+      ],
+      "pg-14.1-07": [
+        "search_docs"
+      ],
+      "pg-11.4-03": [
+        "search_fulltext"
+      ],
+      "pg-11.10-01": [
+        "search_fulltext"
+      ],
+      "pg-14.1-21": [
+        "search_fulltext"
+      ],
+      "pg-11.6-01": [
+        "search_fulltext"
+      ],
+      "pg-14.1-11": [
+        "search_fulltext"
+      ],
+      "pg-14.1-09": [
+        "search_docs"
+      ],
+      "pg-11.9-05": [
+        "search_docs"
+      ],
+      "pg-11.2-03": [
+        "search_docs",
+        "read_file"
+      ],
+      "pg-14.1-10": [
+        "search_docs"
+      ],
+      "pg-11.9-04": [
+        "search_docs"
+      ],
+      "pg-14.1-25": [
+        "search_docs"
+      ],
+      "pg-11.2-04": [
+        "read_file"
+      ],
+      "pg-11.2-05": [
+        "read_file"
+      ],
+      "pg-11.2-06": [
+        "read_file"
+      ],
+      "pg-11.2-07": [
+        "read_file"
+      ]
+    },
+    "selected_ids": [
+      "pg-11.2-02"
+    ],
+    "context_ids": [
+      "pg-11.2-02"
+    ],
+    "context_dropped": [],
+    "context_chars": 1416,
+    "status": "insufficient_context",
+    "outcome": "ok",
+    "answer": "В предоставленных фрагментах документации отсутствует информация о значении fillfactor по умолчанию для B-tree индекса и способах его изменения.",
+    "not_covered": null,
+    "source_ids": [],
+    "sources": [],
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "attempts": 1
+    },
+    "llm_calls": 9,
+    "tool_calls": {
+      "search_docs": 2,
+      "search_fulltext": 1,
+      "grep_corpus": 2,
+      "list_dir": 1,
+      "read_file": 1
+    },
+    "stop_reason": "tool_limit",
+    "seconds": 7.09,
+    "log": [
+      {
+        "t": 0.0,
+        "step": "request",
+        "text": "Какое значение fillfactor по умолчанию у B-tree индекса и как его изменить?"
+      },
+      {
+        "t": 0.613,
+        "step": "tool",
+        "turn": 1,
+        "call": 1,
+        "tool": "search_docs",
+        "args": {
+          "query": "fillfactor default value for btree index and how to change it"
+        },
+        "new_ids": [
+          "pg-11.4-02",
+          "pg-11.2-02",
+          "pg-11.9-06",
+          "pg-11.10-02",
+          "pg-11.2-01",
+          "pg-14.1-07"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 1.349,
+        "step": "tool",
+        "turn": 2,
+        "call": 2,
+        "tool": "search_fulltext",
+        "args": {
+          "query": "fillfactor index option default 90",
+          "k": 8
+        },
+        "new_ids": [
+          "pg-11.4-03",
+          "pg-11.10-01",
+          "pg-14.1-21",
+          "pg-11.6-01",
+          "pg-14.1-11"
+        ],
+        "seen_ids": [
+          "pg-11.4-02",
+          "pg-11.10-02",
+          "pg-11.2-01"
+        ]
+      },
+      {
+        "t": 1.999,
+        "step": "tool",
+        "turn": 3,
+        "call": 3,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "fillfactor",
+          "path": "docs/indexes"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "matches": [],
+        "total": 0
+      },
+      {
+        "t": 2.442,
+        "step": "tool",
+        "turn": 4,
+        "call": 4,
+        "tool": "grep_corpus",
+        "args": {
+          "pattern": "fillfactor"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "matches": [],
+        "total": 0
+      },
+      {
+        "t": 3.122,
+        "step": "tool",
+        "turn": 5,
+        "call": 5,
+        "tool": "search_docs",
+        "args": {
+          "query": "index storage parameters fillfactor how much space to fill index page"
+        },
+        "new_ids": [
+          "pg-14.1-09",
+          "pg-11.9-05",
+          "pg-11.2-03",
+          "pg-14.1-10",
+          "pg-11.9-04",
+          "pg-14.1-25"
+        ],
+        "seen_ids": []
+      },
+      {
+        "t": 3.833,
+        "step": "tool",
+        "turn": 6,
+        "call": 6,
+        "tool": "list_dir",
+        "args": {
+          "path": "docs/indexes"
+        },
+        "new_ids": [],
+        "seen_ids": [],
+        "entries": 12
+      },
+      {
+        "t": 4.545,
+        "step": "tool",
+        "turn": 7,
+        "call": 7,
+        "tool": "read_file",
+        "args": {
+          "path": "docs/indexes/index-types.md",
+          "start_line": 14,
+          "end_line": 86
+        },
+        "new_ids": [
+          "pg-11.2-04",
+          "pg-11.2-05",
+          "pg-11.2-06",
+          "pg-11.2-07"
+        ],
+        "seen_ids": [
+          "pg-11.2-02",
+          "pg-11.2-03"
+        ],
+        "lines": "docs/indexes/index-types.md:14-86"
+      },
+      {
+        "t": 6.394,
+        "step": "finish",
+        "turn": 8,
+        "evidence_ids": [
+          "pg-11.2-02"
+        ],
+        "reason": "В предоставленной документации (глава 11 Indexes) нет упоминания fillfactor — grep по всему корпусу не нашёл ни одного вхождения, а раздел 11.2.1 B-Tree описывает только возможности B-tree, но не параметры хранения. Значение fillfactor по умолчанию и способ его изменения в этой документации отсутствуют."
+      },
+      {
+        "t": 6.394,
+        "step": "stop",
+        "reason": "исчерпан лимит 7 вызовов"
+      },
+      {
+        "t": 7.104,
+        "step": "answer",
+        "attempt": 1,
+        "status": "insufficient_context",
+        "ids": []
+      },
+      {
+        "t": 7.104,
+        "step": "done",
+        "status": "insufficient_context",
+        "outcome": "ok",
+        "stop_reason": "tool_limit"
+      }
+    ]
+  }
+]

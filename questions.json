@@ -1,0 +1,211 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "question": "Какие условия сравнения умеет обрабатывать hash-индекс?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "hash-индекс хранит 32-битный хеш-код значения столбца",
+      "поэтому он подходит только для простого сравнения на равенство (оператор =)"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/index-types.md",
+        "section": "11.2.2. Hash",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-HASH"
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "question": "Сколько столбцов максимум может быть в индексе и какие типы индексов допускают несколько ключевых столбцов?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "до 32 столбцов, включая столбцы INCLUDE",
+      "лимит можно изменить при сборке PostgreSQL (pg_config_manual.h)",
+      "несколько ключевых столбцов поддерживают только B-tree, GiST, GIN и BRIN"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/multicolumn-indexes.md",
+        "section": "11.3. Multicolumn Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN"
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "question": "Что меняется, если выполнить EXPLAIN с опцией ANALYZE?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "запрос действительно выполняется",
+      "для каждого узла плана выводятся фактическое число строк и фактическое время рядом с оценками",
+      "actual time в миллисекундах, а cost в условных единицах",
+      "loops - сколько раз выполнялся узел"
+    ],
+    "sources": [
+      {
+        "path": "docs/query-plans/using-explain.md",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE"
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "type": "paraphrased",
+    "question": "Как СУБД выполняет условие с OR по двум разным столбцам, если у каждого столбца есть свой отдельный индекс?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "PostgreSQL может объединять несколько индексов",
+      "по каждому индексу в памяти строится битовая карта (bitmap) расположения подходящих строк",
+      "карты объединяются через AND/OR, затем строки таблицы читаются в физическом порядке",
+      "порядок индекса теряется, для ORDER BY нужна отдельная сортировка"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/combining-multiple-indexes.md",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS"
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "type": "paraphrased",
+    "question": "Можно ли проиндексировать не всю таблицу, а только часто запрашиваемые строки, например неоплаченные заказы?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "да, это частичный индекс (partial index) с условием WHERE (предикатом)",
+      "пример: CREATE INDEX orders_unbilled_index ON orders (order_nr) WHERE billed is not true",
+      "такой индекс меньше и быстрее обновляется",
+      "индекс используется, если условие запроса соответствует предикату индекса"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/partial-indexes.md",
+        "section": "11.8. Partial Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "type": "paraphrased",
+    "question": "Можно ли ускорить поиск без учета регистра букв, если в условии запроса к столбцу применяется функция?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "можно построить индекс по выражению (index on expression)",
+      "пример: CREATE INDEX test1_lower_col1_idx ON test1 (lower(col1)) для условия WHERE lower(col1) = 'value'",
+      "выражение вычисляется при вставке и обновлении строк, поэтому такой индекс дороже поддерживать",
+      "при поиске по индексу выражение заново не вычисляется"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/indexes-on-expressions.md",
+        "section": "11.7. Indexes on Expressions",
+        "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL"
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "type": "multi_source",
+    "question": "Как построить покрывающий индекс, чтобы запрос обходился без чтения таблицы, и какой узел плана EXPLAIN это показывает?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "неключевые столбцы добавляются через INCLUDE, например CREATE INDEX tab_x_y ON tab(x) INCLUDE (y)",
+      "тип индекса должен поддерживать index-only scan (B-tree всегда, GiST и SP-GiST частично), а запрос должен использовать только столбцы из индекса",
+      "выигрыш есть, если у большинства страниц таблицы установлен бит all-visible в карте видимости",
+      "в плане это узел Index Only Scan (пример: Index Only Scan using onek_unique1)"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+        "section": "11.9. Index-Only Scans and Covering Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+      },
+      {
+        "path": "docs/query-plans/using-explain.md",
+        "section": "14.1.1. EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "type": "multi_source",
+    "question": "Как PostgreSQL объединяет несколько индексов в одном запросе и как это выглядит в плане EXPLAIN?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "по каждому индексу строится bitmap, карты объединяются через AND/OR",
+      "в плане: Bitmap Heap Scan над узлом BitmapAnd (или BitmapOr) с несколькими Bitmap Index Scan",
+      "пример из документации: условия unique1 < 100 AND unique2 > 9000 по индексам tenk1_unique1 и tenk1_unique2"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/combining-multiple-indexes.md",
+        "section": "11.5. Combining Multiple Indexes",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS"
+      },
+      {
+        "path": "docs/query-plans/using-explain.md",
+        "section": "14.1.1. EXPLAIN Basics",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "type": "multi_source",
+    "question": "Зачем перед анализом использования индексов выполнять ANALYZE и как по EXPLAIN ANALYZE сравнить оценки планировщика с фактическими значениями?",
+    "expected_status": "answered",
+    "expected_facts": [
+      "ANALYZE собирает статистику распределения значений, без нее оценки числа строк неточны",
+      "EXPLAIN ANALYZE выполняет запрос и показывает фактические rows и time рядом с оценками",
+      "actual time в миллисекундах, cost в условных единицах, поэтому напрямую их не сравнивают",
+      "при loops > 1 значения указаны в среднем на одно выполнение"
+    ],
+    "sources": [
+      {
+        "path": "docs/indexes/examining-index-usage.md",
+        "section": "11.12. Examining Index Usage",
+        "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE"
+      },
+      {
+        "path": "docs/query-plans/using-explain.md",
+        "section": "14.1.2. EXPLAIN ANALYZE",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE"
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "no_answer",
+    "question": "Сколько оперативной памяти нужно серверу, чтобы все индексы моей базы помещались в кэш?",
+    "expected_status": "insufficient_context",
+    "expected_facts": [],
+    "missing": "в корпусе нет сведений о настройке памяти и кэша сервера (shared_buffers и т.п.) и нет данных о базе пользователя",
+    "sources": []
+  },
+  {
+    "id": "q11",
+    "type": "no_answer",
+    "question": "Сколько места на диске займет B-tree индекс на таблице из 50 миллионов строк?",
+    "expected_status": "insufficient_context",
+    "expected_facts": [],
+    "missing": "в корпусе нет формул или оценок размера индексов; размер зависит от типов данных и в разделах 11.1-11.12 и 14.1 не описан",
+    "sources": []
+  },
+  {
+    "id": "q12",
+    "type": "no_answer",
+    "question": "Какое значение fillfactor по умолчанию у B-tree индекса и как его изменить?",
+    "expected_status": "insufficient_context",
+    "expected_facts": [],
+    "missing": "параметр fillfactor описан в справке по CREATE INDEX, которая не входит в корпус; в выбранных страницах он не упоминается",
+    "sources": []
+  }
+]
